@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Invitación Especial para Alex | Misión Olimpo & Aventura</title>
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Canvas Confetti CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+  
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: {
+              900: '#060911',
+              800: '#0F172A',
+              700: '#1E293B',
+            },
+            olive: {
+              800: '#1B2E26',
+              700: '#2D4A3E',
+              600: '#3D6353',
+              500: '#4E7D6A',
+            },
+            gold: {
+              400: '#F59E0B',
+              500: '#D4AF37',
+              600: '#AA7C11',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  
+  <style>
+    :root {
+      --bg-main: #060911;
+      --card-bg: rgba(15, 23, 42, 0.85);
+      --card-border: rgba(255, 255, 255, 0.08);
+      --accent-gold: #D4AF37;
+      --accent-olive: #2D4A3E;
+    }
+
+    body {
+      background-color: var(--bg-main);
+      color: #F8FAFC;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+      background-image: 
+        radial-gradient(circle at 50% 0%, rgba(212, 175, 55, 0.1) 0%, transparent 60%),
+        radial-gradient(circle at 80% 100%, rgba(45, 74, 62, 0.18) 0%, transparent 50%);
+    }
+
+    .font-cinzel {
+      font-family: 'Cinzel', serif;
+    }
+
+    .font-mono-code {
+      font-family: 'Space Grotesk', sans-serif;
+    }
+
+    .glass-card {
+      background: var(--card-bg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--card-border);
+      box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.7);
+    }
+
+    .glass-card-olive {
+      background: rgba(45, 74, 62, 0.25);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(78, 125, 106, 0.35);
+    }
+
+    .gold-glow {
+      box-shadow: 0 0 20px rgba(212, 175, 55, 0.3);
+    }
+
+    .gold-glow:hover {
+      box-shadow: 0 0 30px rgba(212, 175, 55, 0.5);
+    }
+  </style>
+</head>
+<body class="min-h-screen py-8 px-3 md:px-6 flex flex-col items-center justify-start relative">
+
+  <!-- Main Container -->
+  <main class="max-w-xl w-full z-10 flex flex-col items-center space-y-6">
+
+    <!-- HEADER BADGE & TITLE -->
+    <header class="w-full text-center space-y-3">
+      <div class="inline-flex items-center space-x-2 px-4 py-1.5 rounded-full bg-gold-500/10 border border-gold-500/30 text-gold-500 font-mono-code text-[11px] tracking-widest uppercase">
+        <span class="w-2 h-2 rounded-full bg-gold-500 animate-pulse"></span>
+        <span>Invitación Especial para Alex | Misión Olimpo & Aventura 🏆</span>
+      </div>
+
+      <h1 class="text-3xl md:text-4xl font-cinzel font-bold text-white tracking-wide">
+        Hola, Alex. 😏
+      </h1>
+
+      <p class="text-slate-300 text-xs md:text-sm font-normal max-w-md mx-auto leading-relaxed">
+        Agéndame este fin de semana a las 12:00 PM para pasar un día increíble que organicé para ti.
+        Iremos primero a comer delicioso para cargar pilas y después nos vamos al Parque Central para divertirnos con juegos de campo súper dinámicos y divertidos.
+      </p>
+    </header>
+
+    <!-- MEETING POINT WIDGET -->
+    <section class="w-full glass-card-olive rounded-2xl p-4 md:p-5 border border-emerald-500/30 space-y-3">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center space-x-2">
+          <i class="fa-solid fa-compass text-gold-500 text-sm"></i>
+          <span class="font-mono-code text-[11px] text-emerald-300 uppercase tracking-wider font-semibold">Punto de Encuentro Principal</span>
+        </div>
+        <span class="text-[10px] bg-slate-900/80 text-gold-500 border border-gold-500/30 px-2.5 py-1 rounded-full font-mono-code font-bold">12:00 PM</span>
+      </div>
+
+      <div class="bg-navy-800/90 rounded-xl p-3.5 border border-slate-700/60 flex items-center justify-between gap-3">
+        <div>
+          <h2 class="font-bold text-white text-sm md:text-base">Parque Central</h2>
+          <p class="text-[11px] text-slate-400">Tu ciudad</p>
+        </div>
+        <a href="https://www.google.com/maps/search/?api=1&query=Parque+Central" target="_blank" rel="noopener noreferrer" class="shrink-0 p-2.5 bg-emerald-800/60 hover:bg-emerald-700 border border-emerald-500/40 rounded-xl text-emerald-300 text-xs font-semibold transition-all flex items-center space-x-1.5">
+          <i class="fa-solid fa-map-location-dot"></i>
+          <span class="text-[11px]">Abrir en Google Maps</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- DAY TIMELINE & SEQUENCE -->
+    <section class="w-full glass-card rounded-2xl p-4 border border-slate-800 space-y-3">
+      <div class="flex items-center space-x-2 border-b border-slate-800 pb-2.5">
+        <i class="fa-solid fa-route text-gold-500 text-sm"></i>
+        <h2 class="font-mono-code text-xs font-bold text-white uppercase tracking-wider">Cronograma del Día</h2>
+      </div>
+
+      <div class="space-y-2 text-xs">
+        <div class="flex items-start space-x-3 bg-navy-800/60 p-2.5 rounded-xl border border-slate-800">
+          <span class="px-2 py-0.5 rounded bg-gold-500/20 text-gold-500 font-mono-code font-bold text-[10px]">🍴 Paso 1</span>
+          <div>
+            <p class="font-semibold text-white">Comida previa juntos</p>
+            <p class="text-[11px] text-slate-400">Cargar pilas con algo delicioso antes de la aventura.</p>
+          </div>
+        </div>
+
+        <div class="flex items-start space-x-3 bg-navy-800/60 p-2.5 rounded-xl border border-slate-800">
+          <span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-400 font-mono-code font-bold text-[10px]">🌳 Paso 2</span>
+          <div>
+            <p class="font-semibold text-white">Juegos de campo en Parque Central</p>
+            <p class="text-[11px] text-slate-400">Dinámicas colaborativas, juegos y diversión al aire libre.</p>
+          </div>
+        </div>
+
+        <div class="flex items-start space-x-3 bg-navy-800/60 p-2.5 rounded-xl border border-slate-800">
+          <span class="px-2 py-0.5 rounded bg-purple-500/20 text-purple-400 font-mono-code font-bold text-[10px]">🌙 Paso 3</span>
+          <div>
+            <p class="font-semibold text-white">Cena y plan de noche bajo el mando de Alex</p>
+            <p class="text-[11px] text-slate-400">Tú eliges el lugar, la comida y el cierre de la noche 🍔🍕💃🕺</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3 OBLIGATORY CONDITIONS -->
+    <section class="w-full space-y-2.5">
+      <div class="flex items-center space-x-2">
+        <i class="fa-solid fa-list-check text-gold-500 text-sm"></i>
+        <h2 class="font-mono-code text-xs font-bold text-slate-300 uppercase tracking-wider">3 Condiciones Obligatorias</h2>
+      </div>
+
+      <div class="grid grid-cols-1 gap-2">
+        <div onclick="toggleCheck('req1')" id="box-req1" class="cursor-pointer bg-navy-800/70 border border-slate-800 hover:border-emerald-500/50 rounded-xl p-3 transition-all flex items-center justify-between">
+          <span class="text-xs md:text-sm font-medium text-slate-200">1. Ropa cómoda</span>
+          <div id="req1" class="w-5 h-5 rounded-md border border-slate-600 flex items-center justify-center transition-all">
+            <i class="fa-solid fa-check text-[10px] text-transparent"></i>
+          </div>
+        </div>
+
+        <div onclick="toggleCheck('req2')" id="box-req2" class="cursor-pointer bg-navy-800/70 border border-slate-800 hover:border-emerald-500/50 rounded-xl p-3 transition-all flex items-center justify-between">
+          <span class="text-xs md:text-sm font-medium text-slate-200">2. Tenis</span>
+          <div id="req2" class="w-5 h-5 rounded-md border border-slate-600 flex items-center justify-center transition-all">
+            <i class="fa-solid fa-check text-[10px] text-transparent"></i>
+          </div>
+        </div>
+
+        <div onclick="toggleCheck('req3')" id="box-req3" class="cursor-pointer bg-navy-800/70 border border-slate-800 hover:border-emerald-500/50 rounded-xl p-3 transition-all flex items-center justify-between">
+          <span class="text-xs md:text-sm font-medium text-slate-200">3. Tu gorra favorita</span>
+          <div id="req3" class="w-5 h-5 rounded-md border border-slate-600 flex items-center justify-center transition-all">
+            <i class="fa-solid fa-check text-[10px] text-transparent"></i>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TALLER CO-CREATIVO DE JUEGOS DE CAMPO -->
+    <section class="w-full glass-card rounded-2xl p-4 md:p-5 border border-gold-500/20 space-y-4">
+      <div class="flex items-center space-x-2 border-b border-slate-800 pb-3">
+        <i class="fa-solid fa-gamepad text-gold-500 text-sm"></i>
+        <div>
+          <h2 class="font-mono-code text-xs font-bold text-white uppercase tracking-wider">Taller Co-Creativo de Juegos de Campo</h2>
+          <p class="text-[11px] text-slate-400">Marca los juegos que te gusten o agrega tus propias propuestas, Alex</p>
+        </div>
+      </div>
+
+      <!-- Presets Games List -->
+      <div id="games-container" class="space-y-2">
+        
+        <div onclick="toggleGameSelection(this, 'Robar nuestros tesoros 🏆')" class="game-item cursor-pointer bg-navy-800/80 border border-slate-700/80 hover:border-gold-500/40 rounded-xl p-3 flex items-center justify-between transition-all">
+          <p class="text-xs font-bold text-white">🏆 Robar nuestros tesoros</p>
+          <div class="game-checkbox w-5 h-5 rounded border border-slate-600 flex items-center justify-center transition-all">
+            <i class="fa-solid fa-check text-[10px] text-transparent"></i>
+          </div>
+        </div>
+
+        <div onclick="toggleGameSelection(this, 'Jugar Call of Duty Mobile 📱')" class="game-item cursor-pointer bg-navy-800/80 border border-slate-700/80 hover:border-gold-500/40 rounded-xl p-3 flex items-center justify-between transition-all">
+          <p class="text-xs font-bold text-white">📱 Jugar Call of Duty Mobile</p>
+          <div class="game-checkbox w-5 h-5 rounded border border-slate-600 flex items-center justify-center transition-all">
+            <i class="fa-solid fa-check text-[10px] text-transparent"></i>
+          </div>
+        </div>
+
+        <div onclick="toggleGameSelection(this, 'Hacer poses graciosas para sesión de fotos 📸')" class="game-item cursor-pointer bg-navy-800/80 border border-slate-700/80 hover:border-gold-500/40 rounded-xl p-3 flex items-center justify-between transition-all">
+          <p class="text-xs font-bold text-white">📸 Hacer poses graciosas para sesión de fotos</p>
+          <div class="game-checkbox w-5 h-5 rounded border border-slate-600 flex items-center justify-center transition-all">
+            <i class="fa-solid fa-check text-[10px] text-transparent"></i>
+          </div>
+        </div>
+
+        <div onclick="toggleGameSelection(this, 'Juego de probar cosas que uno comprará y el otro adivinará qué es 🙈')" class="game-item cursor-pointer bg-navy-800/80 border border-slate-700/80 hover:border-gold-500/40 rounded-xl p-3 flex items-center justify-between transition-all">
+          <p class="text-xs font-bold text-white">🙈 Juego de probar cosas que uno comprará y el otro adivinará qué es</p>
+          <div class="game-checkbox w-5 h-5 rounded border border-slate-600 flex items-center justify-center transition-all">
+            <i class="fa-solid fa-check text-[10px] text-transparent"></i>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Add Custom Game Module -->
+      <div class="space-y-2 pt-2 border-t border-slate-800">
+        <span class="font-mono-code text-[10px] text-gold-500 uppercase tracking-widest font-semibold block">Agrega tus propias propuestas de juegos:</span>
+        
+        <div class="flex gap-2">
+          <input type="text" id="custom-game-input" placeholder="Escribe aquí tu idea de juego..." class="w-full bg-navy-900 border border-slate-700 text-white placeholder-slate-500 text-xs rounded-xl px-3 py-2.5 focus:outline-none focus:border-gold-500 transition-colors">
+          <button onclick="addCustomGame()" class="bg-olive-700 hover:bg-olive-600 border border-emerald-500/40 text-white text-xs font-semibold px-4 rounded-xl transition-all shrink-0 flex items-center gap-1">
+            <span>Agregar</span>
+            <span>➕</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- MÓDULO DINÁMICO PARA CENA / PLAN DE NOCHE DE ULISES -->
+    <section class="w-full glass-card rounded-2xl p-4 md:p-5 border border-purple-500/30 space-y-3">
+      <div class="flex items-center space-x-2 border-b border-slate-800 pb-2.5">
+        <i class="fa-solid fa-utensils text-purple-400 text-sm"></i>
+        <div>
+          <h2 class="font-mono-code text-xs font-bold text-white uppercase tracking-wider">Cena o Plan de Noche (Elección de Alex)</h2>
+          <p class="text-[11px] text-slate-400">Lleva espacio en la panza... ¿con qué cerramos la noche?</p>
+        </div>
+      </div>
+
+      <div class="flex gap-2">
+        <input type="text" id="dinner-input" placeholder="Ej: Pizza artesanal, Tacos, Hamburguesas, Boliche o sorpresa..." class="w-full bg-navy-900 border border-slate-700 text-white placeholder-slate-500 text-xs rounded-xl px-3 py-2.5 focus:outline-none focus:border-purple-400 transition-colors">
+        <button onclick="setDinnerChoice()" class="bg-purple-800 hover:bg-purple-700 border border-purple-500/40 text-white text-xs font-semibold px-3.5 rounded-xl transition-all shrink-0 flex items-center gap-1">
+          <span>Guardar plan</span>
+          <span>🍔</span>
+        </button>
+      </div>
+
+      <div id="dinner-display" class="hidden bg-purple-950/40 border border-purple-500/30 rounded-xl p-2.5 text-xs text-purple-200 font-medium"></div>
+    </section>
+
+    <p class="text-xs text-slate-400 text-center">
+      Eso sí, lleva buen espacio en la panza porque al final te tocará a ti elegir y planear con qué cena o plan cerramos la noche... 🍔🍕💃🕺 ¿Te apuntas? 🫶
+    </p>
+
+    <!-- FINAL ACCEPTANCE BUTTON -->
+    <section class="w-full pt-1">
+      <button onclick="confirmRSVP()" class="w-full py-4 px-6 bg-gradient-to-r from-gold-500 via-amber-500 to-yellow-600 text-slate-950 font-bold text-xs md:text-sm rounded-2xl shadow-xl hover:brightness-110 active:scale-95 transition-all duration-200 flex items-center justify-center space-x-2 gold-glow uppercase tracking-wider">
+        <i class="fa-solid fa-heart text-base"></i>
+        <span>¡ACEPTO EL PLAN!</span>
+      </button>
+    </section>
+
+  </main>
+
+  <!-- VIP PASS MODAL FOR ULISES -->
+  <div id="modal-pass" class="fixed inset-0 bg-navy-900/90 backdrop-blur-md z-50 hidden flex items-center justify-center p-4">
+    <div class="glass-card max-w-sm w-full rounded-3xl p-6 text-center space-y-4 border border-gold-500/40 relative">
+      
+      <div class="w-12 h-12 mx-auto rounded-full bg-gold-500/20 border border-gold-500/50 flex items-center justify-center text-gold-500">
+        <i class="fa-solid fa-trophy text-xl"></i>
+      </div>
+
+      <div class="space-y-1">
+        <span class="font-mono-code text-[10px] text-gold-500 tracking-widest uppercase">ACREDITACIÓN VIP DE CITAS</span>
+        <h3 class="text-lg font-bold text-white uppercase">PASE OFICIAL DE ULISES</h3>
+      </div>
+
+      <div class="bg-navy-900/90 rounded-xl p-3.5 text-left border border-slate-800 space-y-2 text-xs">
+        <div class="flex justify-between border-b border-slate-800/80 pb-1.5">
+          <span class="text-slate-400">Titular:</span>
+          <span class="font-semibold text-gold-400">Alex</span>
+        </div>
+        <div class="flex justify-between border-b border-slate-800/80 pb-1.5">
+          <span class="text-slate-400">Fecha / Hora:</span>
+          <span class="font-semibold text-white">Fin de semana • 12:00 PM</span>
+        </div>
+        <div class="flex justify-between border-b border-slate-800/80 pb-1.5">
+          <span class="text-slate-400">Lugar:</span>
+          <span class="font-semibold text-emerald-400">Parque Central</span>
+        </div>
+        <div class="flex justify-between border-b border-slate-800/80 pb-1.5">
+          <span class="text-slate-400">Juegos Seleccionados:</span>
+          <span id="selected-games-count" class="font-semibold text-gold-500">0 elegidos</span>
+        </div>
+        <div class="flex justify-between">
+          <span class="text-slate-400">Plan de Cena:</span>
+          <span id="dinner-summary" class="font-semibold text-purple-300">Pendiente por Alex</span>
+        </div>
+      </div>
+
+      <button onclick="document.getElementById('modal-pass').classList.add('hidden')" class="w-full py-3 bg-gold-500 hover:bg-gold-600 text-slate-950 font-bold rounded-xl transition-colors text-xs uppercase tracking-wider">
+        ¡Nos vemos el fin de semana! 🫶
+      </button>
+    </div>
+  </div>
+
+  <!-- JAVASCRIPT LOGIC -->
+  <script>
+    let selectedGames = new Set();
+    let selectedDinner = "";
+
+    function toggleCheck(id) {
+      const container = document.getElementById(id);
+      const icon = container.querySelector('i');
+      const box = document.getElementById('box-' + id);
+
+      if (icon.classList.contains('text-transparent')) {
+        icon.classList.remove('text-transparent');
+        icon.classList.add('text-white');
+        container.classList.add('bg-emerald-600', 'border-emerald-500');
+        box.classList.add('border-emerald-500/60', 'bg-navy-700');
+
+        confetti({
+          particleCount: 20,
+          spread: 40,
+          origin: { y: 0.7 },
+          colors: ['#4E7D6A', '#D4AF37']
+        });
+      } else {
+        icon.classList.add('text-transparent');
+        icon.classList.remove('text-white');
+        container.classList.remove('bg-emerald-600', 'border-emerald-500');
+        box.classList.remove('border-emerald-500/60', 'bg-navy-700');
+      }
+    }
+
+    function toggleGameSelection(element, gameName) {
+      const checkbox = element.querySelector('.game-checkbox');
+      const icon = checkbox.querySelector('i');
+
+      if (selectedGames.has(gameName)) {
+        selectedGames.delete(gameName);
+        checkbox.classList.remove('bg-emerald-600', 'border-emerald-500');
+        icon.classList.add('text-transparent');
+        icon.classList.remove('text-white');
+        element.classList.remove('border-gold-500/60', 'bg-navy-700');
+      } else {
+        selectedGames.add(gameName);
+        checkbox.classList.add('bg-emerald-600', 'border-emerald-500');
+        icon.classList.remove('text-transparent');
+        icon.classList.add('text-white');
+        element.classList.add('border-gold-500/60', 'bg-navy-700');
+
+        confetti({
+          particleCount: 15,
+          spread: 30,
+          origin: { y: 0.7 },
+          colors: ['#D4AF37', '#2D4A3E']
+        });
+      }
+    }
+
+    function addCustomGame() {
+      const input = document.getElementById('custom-game-input');
+      const text = input.value.trim();
+      if (!text) return;
+
+      const fullGameName = `${text} ➕ (Propuesto por Alex)`;
+      selectedGames.add(fullGameName);
+
+      const container = document.getElementById('games-container');
+      const newItem = document.createElement('div');
+      newItem.className = "game-item cursor-pointer bg-navy-800 border border-emerald-500/60 rounded-xl p-3 flex items-center justify-between transition-all";
+      newItem.onclick = function() { toggleGameSelection(newItem, fullGameName); };
+
+      newItem.innerHTML = `
+        <p class="text-xs font-bold text-emerald-300">⚡ ${text} <span class="text-[10px] text-slate-400 font-normal">(Agregado por Alex)</span></p>
+        <div class="game-checkbox w-5 h-5 rounded border border-emerald-500 bg-emerald-600 flex items-center justify-center transition-all">
+          <i class="fa-solid fa-check text-[10px] text-white"></i>
+        </div>
+      `;
+
+      container.appendChild(newItem);
+      input.value = '';
+
+      confetti({
+        particleCount: 35,
+        spread: 50,
+        origin: { y: 0.7 },
+        colors: ['#D4AF37', '#2D4A3E', '#F8FAFC']
+      });
+    }
+
+    function setDinnerChoice() {
+      const input = document.getElementById('dinner-input');
+      const text = input.value.trim();
+      if (!text) return;
+
+      selectedDinner = text;
+      const display = document.getElementById('dinner-display');
+      display.innerText = `Plan de cena de Alex guardado: "${text}" 🍔🍕`;
+      display.classList.remove('hidden');
+
+      confetti({
+        particleCount: 35,
+        spread: 60,
+        origin: { y: 0.7 },
+        colors: ['#A855F7', '#D4AF37']
+      });
+    }
+
+    function confirmRSVP() {
+      document.getElementById('selected-games-count').innerText = `${selectedGames.size} elegidos`;
+      document.getElementById('dinner-summary').innerText = selectedDinner ? selectedDinner : "Pendiente por Alex";
+
+      confetti({
+        particleCount: 140,
+        spread: 90,
+        origin: { y: 0.6 },
+        colors: ['#D4AF37', '#2D4A3E', '#F8FAFC', '#A855F7']
+      });
+
+      document.getElementById('modal-pass').classList.remove('hidden');
+
+      // 1. Guardar las respuestas en el almacenamiento local (localStorage)
+      const datosConfirmacion = {
+        juegos: Array.from(selectedGames),
+        cena: selectedDinner || "Pendiente por definir",
+        fechaConfirmacion: new Date().toISOString()
+      };
+      localStorage.setItem('respuesta_invitado', JSON.stringify(datosConfirmacion));
+
+      // 2. Envío de las respuestas estructuradas directamente a WhatsApp
+      let listaJuegos = selectedGames.size > 0 
+        ? Array.from(selectedGames).map(j => `• ${j}`).join('\n') 
+        : '• Ninguno seleccionado';
+
+      let planCena = selectedDinner ? selectedDinner : "Pendiente por definir";
+
+      let mensajeWhatsApp = `¡Hola! ¡ACEPTO EL PLAN! 🫶🔥\n\n` +
+                            `🏆 *MI PASE OFICIAL DE CITAS* 🏆\n` +
+                            `------------------------------------\n` +
+                            `🌳 *Juegos elegidos:*\n${listaJuegos}\n\n` +
+                            `🍔 *Plan de cena / noche:*\n"${planCena}"\n` +
+                            `------------------------------------\n` +
+                            `¡Ya quiero que sea el fin de semana! 🥰`;
+
+      let mensajeCodificado = encodeURIComponent(mensajeWhatsApp);
+      let tuNumeroTelefono = "5210000000000"; 
+
+      setTimeout(() => {
+        window.open(`https://wa.me/${tuNumeroTelefono}?text=${mensajeCodificado}`, '_blank');
+      }, 1500);
+    }
+  </script>
+</body>
+</html>
+
